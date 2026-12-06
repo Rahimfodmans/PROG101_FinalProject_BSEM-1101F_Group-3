@@ -1,0 +1,106 @@
+// STUDENT ATTENDANCE MONITORING SYSTEM - COMPLETE PSEUDOCODE
+// Illustrative thresholds chosen by the group, not an official policy
+CONSTANT PRESENT_LABEL = "PRESENT"
+CONSTANT ABSENT_LABEL = "ABSENT"
+CONSTANT GOOD_LEVEL = 75
+CONSTANT MODERATE_LEVEL = 50
+
+FUNCTION ValidateStudentCount(total) RETURNS Boolean
+    DECLARE result AS Boolean
+    IF total > 0 THEN
+        SET result = TRUE
+    ELSE
+        SET result = FALSE
+    END IF
+    RETURN result
+END FUNCTION
+
+FUNCTION ValidateAttendanceStatus(status) RETURNS Boolean
+    DECLARE result AS Boolean
+    IF status = PRESENT_LABEL OR status = ABSENT_LABEL THEN
+        SET result = TRUE
+    ELSE
+        SET result = FALSE
+    END IF
+    RETURN result
+END FUNCTION
+
+FUNCTION RecordAttendance() RETURNS String
+    DECLARE status AS String
+    OUTPUT "Enter attendance status (PRESENT or ABSENT):"
+    INPUT status
+    WHILE NOT ValidateAttendanceStatus(status) DO
+        OUTPUT "Invalid attendance status. Enter PRESENT or ABSENT."
+        INPUT status
+    END WHILE
+    RETURN status
+END FUNCTION
+
+FUNCTION CalculateAttendancePercentage(presentCount, totalStudents) RETURNS Real
+    DECLARE result AS Real
+    IF totalStudents > 0 THEN
+        SET result = presentCount * 100 / totalStudents
+    ELSE
+        SET result = 0
+    END IF
+    RETURN result
+END FUNCTION
+
+FUNCTION GetAttendanceRemark(attendancePercentage) RETURNS String
+    DECLARE result AS String
+    IF attendancePercentage >= GOOD_LEVEL THEN
+        SET result = "Good attendance"
+    ELSE IF attendancePercentage >= MODERATE_LEVEL THEN
+        SET result = "Moderate attendance"
+    ELSE
+        SET result = "Low attendance - follow-up recommended"
+    END IF
+    RETURN result
+END FUNCTION
+
+PROCEDURE GenerateAttendanceReport(className, totalStudents, presentCount, absentCount, attendancePercentage, remark)
+    OUTPUT "===== ATTENDANCE REPORT ====="
+    OUTPUT "Class: " + className
+    OUTPUT "Total students: " + totalStudents
+    OUTPUT "Present: " + presentCount
+    OUTPUT "Absent: " + absentCount
+    OUTPUT "Attendance percentage: " + attendancePercentage + "%"
+    OUTPUT "Summary: " + remark
+END PROCEDURE
+
+MAIN
+    START
+    DECLARE className, studentName, studentID, attendanceStatus, remark AS String
+    DECLARE totalStudents, studentCount, presentCount, absentCount AS Integer
+    DECLARE attendancePercentage AS Real
+    OUTPUT "STUDENT ATTENDANCE MONITORING SYSTEM"
+    OUTPUT "Enter class name:"
+    INPUT className
+    OUTPUT "Enter total number of students:"
+    INPUT totalStudents
+    WHILE NOT ValidateStudentCount(totalStudents) DO
+        OUTPUT "Invalid number of students. Enter a number greater than zero."
+        INPUT totalStudents
+    END WHILE
+    SET presentCount = 0
+    SET absentCount = 0
+    SET studentCount = 1
+    WHILE studentCount <= totalStudents DO
+        OUTPUT "Enter students ID:"
+        INPUT studentID
+        OUTPUT "Enter student name:"
+        INPUT studentName
+        SET attendanceStatus = RecordAttendance()
+        IF attendanceStatus = PRESENT_LABEL THEN
+            SET presentCount = presentCount + 1
+        ELSE
+            SET absentCount = absentCount + 1
+        END IF
+        SET studentCount = studentCount + 1
+    END WHILE
+    SET attendancePercentage = CalculateAttendancePercentage(presentCount, totalStudents)
+    SET remark = GetAttendanceRemark(attendancePercentage)
+    CALL GenerateAttendanceReport(className, totalStudents, presentCount, absentCount, attendancePercentage, remark)
+    OUTPUT "Thank you. Attendance has been recorded successfully."
+    END
+END MAIN
