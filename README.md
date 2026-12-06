@@ -163,14 +163,6 @@ PROG101_FinalProject_Class_GroupName/
   05_Project_Documentation/
   06_Project_Presentation/
   07_Supporting_Evidence/
-```
-
-## 19. Group Contributions
-| Member | Role | Contribution (with commit or file evidence) |
-|---|---|---|
-| [INSERT] | [INSERT] | [INSERT] |
-
-*Only record contributions that are supported by evidence.*
 
 ## References
 See the project report (Harvard style). Verify every source before submission.
